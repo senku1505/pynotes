@@ -35,11 +35,18 @@ pynotes/
 
 ### 1. Installation
 
-It is recommended to install `pynotes` in editable mode so that you can easily access the CLI from anywhere in your terminal.
+**From PyPI (Recommended)**
+You can install `pynotes` directly from PyPI:
+```bash
+pip install pynotes-cli
+```
 
+**From Source (For Developers)**
+If you want to modify the code, install it in editable mode:
 ```bash
 # Clone the repository and navigate to the directory
-cd path/to/pynotes
+git clone https://github.com/senku1505/pynotes.git
+cd pynotes
 
 # Install the package and its dependencies
 pip install -e .

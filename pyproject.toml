@@ -1,7 +1,8 @@
 [project]
-name = "pynotes"
-version = "0.1.0"
+name = "pynotes-cli"
+version = "0.1.2"
 description = "A terminal Markdown personal journal and notes tool."
+readme = "READMEpypi.md"
 requires-python = ">=3.9"
 dependencies = [
     "typer>=0.9.0",
