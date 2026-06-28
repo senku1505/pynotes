@@ -5,17 +5,14 @@ app = typer.Typer(help="A lightning-fast terminal Markdown journal.")
 
 @app.callback()
 def main_callback():
-    """A lightning-fast terminal Markdown journal."""
     db.init_db()
 
 @app.command()
 def init():
-    """Initialize the pynotes database manually."""
     ui.display_success("Knowledge base initialized at ~/.pynotes.db")
 
 @app.command()
 def new():
-    """Create a new note interactively."""
     note_data = prompts.prompt_new_note()
     
     if note_data and note_data["title"]:
@@ -26,14 +23,15 @@ def new():
 
 @app.command(name="list")
 def list_notes(tag: str = typer.Option(None, help="Filter notes by tag")):
-    """List all notes, optionally filtered by tag."""
+    #list notes ( and filter tag)
     notes = db.get_notes(tag)
     ui.display_notes_table(notes)
 
 @app.command()
 def view(note_id: int):
-    """View a specific note by ID."""
     note = db.get_note(note_id)
+
+    #view note w/ id
     if note:
         ui.display_note(title=note[0], content=note[2])
     else:
@@ -41,7 +39,6 @@ def view(note_id: int):
 
 @app.command()
 def edit(note_id: int):
-    """Edit an existing note by ID."""
     note = db.get_note(note_id)
     if not note:
         ui.display_error(f"Note with ID {note_id} not found.")
