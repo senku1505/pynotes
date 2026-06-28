@@ -1,6 +1,7 @@
 from rich.console import Console
 from rich.table import Table
 from rich.markdown import Markdown
+from rich import box
 
 console = Console()
 
@@ -9,7 +10,7 @@ def display_notes_table(notes):
         console.print("[yellow]No notes found.[/yellow]")
         return
 
-    table = Table(title="Pynotes")
+    table = Table(title="Pynotes", box=box.SIMPLE)
     table.add_column("ID", justify="right", style="cyan", no_wrap=True)
     table.add_column("Title", style="magenta")
     table.add_column("Tags", style="green")
@@ -21,14 +22,14 @@ def display_notes_table(notes):
     console.print(table)
 
 def display_note(title: str, content: str):
-    console.print(f"\n[bold magenta]# {title}[/bold magenta]")
+    console.print(f"\n[magenta]# {title}[/magenta]")
     console.print("-" * 50)
     # Renders the text as actual markdown (bolding, code blocks, etc.)
     console.print(Markdown(content))
     console.print("\n")
     
 def display_success(message: str):
-    console.print(f"[bold green]✔ {message}[/bold green]")
+    console.print(f"[green]✔ {message}[/green]")
     
 def display_error(message: str):
-    console.print(f"[bold red]✖ {message}[/bold red]")
+    console.print(f"[red]✖ {message}[/red]")

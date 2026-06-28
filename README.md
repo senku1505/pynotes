@@ -9,6 +9,20 @@ Pynotes is a lightning-fast terminal-based Markdown personal journal and notes t
 - **View Notes**: Render your notes with full Markdown syntax highlighting right in your terminal.
 - **Local Storage**: Keeps all your data secure and accessible on your local machine (`~/.pynotes.db`).
 
+## Project Structure
+
+```text
+pynotes/
+├── pyproject.toml      # Project metadata and dependencies configuration
+├── README.md           # Project documentation and instructions
+└── pynotes/            # Main application package
+    ├── __init__.py     # Marks the directory as a Python package
+    ├── main.py         # Entry point defining the CLI commands using Typer
+    ├── db.py           # Handles SQLite database connection and queries
+    ├── ui.py           # Manages terminal output rendering using Rich
+    └── prompts.py      # Handles interactive user inputs using Questionary
+```
+
 ## Tech Stack
 
 - **[Python 3.10+](https://www.python.org/)**
