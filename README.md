@@ -1,0 +1,64 @@
+# Pynotes
+
+Pynotes is a lightning-fast terminal-based Markdown personal journal and notes tool. It allows you to seamlessly create, read, list, and filter your notes directly from the command line, while storing everything locally in a lightweight SQLite database.
+
+## What it Does
+
+- **Create Notes**: Interactively create notes with titles, tags, and full Markdown content support.
+- **List & Filter**: View all your notes in a beautifully formatted table or filter them down by specific tags.
+- **View Notes**: Render your notes with full Markdown syntax highlighting right in your terminal.
+- **Local Storage**: Keeps all your data secure and accessible on your local machine (`~/.pynotes.db`).
+
+## Tech Stack
+
+- **[Python 3.10+](https://www.python.org/)**
+- **[Typer](https://typer.tiangolo.com/)**: For building the powerful command-line interface.
+- **[Rich](https://rich.readthedocs.io/)**: For beautiful terminal formatting, tables, and Markdown rendering.
+- **[Questionary](https://questionary.readthedocs.io/)**: For interactive and user-friendly CLI prompts.
+- **[SQLite3](https://docs.python.org/3/library/sqlite3.html)**: For local database storage (built-in).
+
+## Instructions to Run
+
+### 1. Installation
+
+It is recommended to install `pynotes` in editable mode so that you can easily access the CLI from anywhere in your terminal.
+
+```bash
+# Clone the repository and navigate to the directory
+cd path/to/pynotes
+
+# Install the package and its dependencies
+pip install -e .
+```
+
+### 2. Usage
+
+Once installed, the `pynotes` command will be globally available in your terminal environment.
+
+**Initialize the Database:**
+Initialize your local database at `~/.pynotes.db`.
+```bash
+pynotes init
+```
+
+**Create a New Note:**
+```bash
+pynotes new
+```
+Follow the interactive prompts to add your title, tags, and Markdown content. Press `Alt+Enter` (or `Esc` then `Enter` on Mac) to save the content.
+
+**List All Notes:**
+```bash
+pynotes list
+```
+
+**Filter Notes by Tag:**
+```bash
+pynotes list --tag <your-tag>
+```
+
+**View a Specific Note:**
+View the full rendered Markdown of a note by providing its ID.
+```bash
+pynotes view <note_id>
+```
