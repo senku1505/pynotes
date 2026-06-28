@@ -4,7 +4,7 @@ Pynotes is a lightning-fast terminal-based Markdown personal journal and notes t
 
 ## What it Does
 
-- **Create Notes**: Interactively create notes with titles, tags, and full Markdown content support.
+- **Create & Edit**: Interactively create notes with titles, tags, and Markdown content. Edit existing notes smoothly.
 - **List & Filter**: View all your notes in a beautifully formatted table or filter them down by specific tags.
 - **View Notes**: Render your notes with full Markdown syntax highlighting right in your terminal.
 - **Local Storage**: Keeps all your data secure and accessible on your local machine (`~/.pynotes.db`).
@@ -75,4 +75,10 @@ pynotes list --tag <your-tag>
 View the full rendered Markdown of a note by providing its ID.
 ```bash
 pynotes view <note_id>
+```
+
+**Edit a Note:**
+Edit the title, tags, or content of an existing note.
+```bash
+pynotes edit <note_id>
 ```

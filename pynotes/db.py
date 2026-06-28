@@ -38,6 +38,13 @@ def get_notes(tag: str = None):
 def get_note(note_id: int):
     with get_connection() as conn:
         return conn.execute(
-            "SELECT title, content FROM notes WHERE id = ?", 
+            "SELECT title, tags, content FROM notes WHERE id = ?", 
             (note_id,)
         ).fetchone()
+
+def update_note(note_id: int, title: str, tags: str, content: str):
+    with get_connection() as conn:
+        conn.execute(
+            "UPDATE notes SET title = ?, tags = ?, content = ? WHERE id = ?",
+            (title, tags, content, note_id)
+        )
