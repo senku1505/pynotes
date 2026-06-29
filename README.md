@@ -1,5 +1,8 @@
 # Pynotes
 
+[![PyPI version](https://img.shields.io/pypi/v/pynotes-cli.svg)](https://pypi.org/project/pynotes-cli/)
+[![Supported Python versions](https://img.shields.io/pypi/pyversions/pynotes-cli.svg)](https://pypi.org/project/pynotes-cli/)
+
 Pynotes is a lightning-fast terminal-based Markdown personal journal and notes tool. It allows you to seamlessly create, read, list, and filter your notes directly from the command line, while storing everything locally in a lightweight SQLite database.
 
 ## What it Does
@@ -36,7 +39,7 @@ pynotes/
 ### 1. Installation
 
 **From PyPI (Recommended)**
-You can install `pynotes` directly from PyPI:
+You can install [`pynotes-cli`](https://pypi.org/project/pynotes-cli/) directly from PyPI:
 ```bash
 pip install pynotes-cli
 ```

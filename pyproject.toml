@@ -1,6 +1,6 @@
 [project]
 name = "pynotes-cli"
-version = "0.1.2"
+version = "0.1.3"
 description = "A terminal Markdown personal journal and notes tool."
 readme = "READMEpypi.md"
 requires-python = ">=3.9"
@@ -12,6 +12,11 @@ dependencies = [
 
 [project.scripts]
 pynotes = "pynotes.main:app"
+
+[project.urls]
+Homepage = "https://github.com/senku1505/pynotes"
+Repository = "https://github.com/senku1505/pynotes"
+"Bug Tracker" = "https://github.com/senku1505/pynotes/issues"
 
 [build-system]
 requires = ["setuptools>=61.0"]
