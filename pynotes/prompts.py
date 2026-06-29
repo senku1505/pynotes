@@ -38,22 +38,3 @@ def prompt_edit_note(existing_title: str, existing_tags: str, existing_content: 
         "tags": tags,
         "content": content
     }
-
-def prompt_edit_note(existing_title: str, existing_tags: str, existing_content: str):
-    title = questionary.text("Edit note title:", default=existing_title).ask()
-    if not title:
-        return None
-    
-    tags = questionary.text("Edit tags (comma separated):", default=existing_tags).ask()
-    
-    content = questionary.text(
-        "Edit Content (Markdown supported - Press Alt+Enter to save):", 
-        default=existing_content,
-        multiline=True
-    ).ask()
-    
-    return {
-        "title": title,
-        "tags": tags,
-        "content": content
-    }
