@@ -124,3 +124,7 @@ pynotes export <folder>
 pynotes export <folder> --tag <your-tag>
 ```
 If the folder already has files in it, add `--force` to overwrite them. Files left over from deleted or renamed notes are not removed.
+
+## License
+
+[MIT](https://github.com/senku1505/pynotes/blob/main/LICENSE)
