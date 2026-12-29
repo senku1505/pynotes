@@ -1,3 +1,7 @@
-pynotes.egg-info
-pynotes_cli.egg-info
+*.egg-info/
+build/
 dist/
+__pycache__/
+.pytest_cache/
+.venv/
+pynotes-export/
