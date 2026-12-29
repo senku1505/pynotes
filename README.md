@@ -8,7 +8,10 @@ Pynotes is a lightning-fast terminal-based Markdown personal journal and notes t
 ## What it Does
 
 - **Create & Edit**: Interactively create notes with titles, tags, and Markdown content. Edit existing notes smoothly.
-- **List & Filter**: View all your notes in a beautifully formatted table or filter them down by specific tags.
+- **List & Filter**: View all your notes, newest first, in a beautifully formatted table or filter them down by a tag.
+- **Search**: Find notes by their title, tags, or content.
+- **Your Editor**: Write notes in `$VISUAL` or `$EDITOR` if you have one set.
+- **Export**: Save your notes as Markdown files.
 - **View Notes**: Render your notes with full Markdown syntax highlighting right in your terminal.
 - **Local Storage**: Keeps all your data secure and accessible on your local machine (`~/.pynotes.db`).
 
@@ -18,10 +21,13 @@ Pynotes is a lightning-fast terminal-based Markdown personal journal and notes t
 pynotes/
 ├── pyproject.toml      # Project metadata and dependencies configuration
 ├── README.md           # Project documentation and instructions
+├── tests/              # Test suite
 └── pynotes/            # Main application package
     ├── __init__.py     # Marks the directory as a Python package
     ├── main.py         # Entry point defining the CLI commands using Typer
     ├── db.py           # Handles SQLite database connection and queries
+    ├── editor.py       # Opens notes in an external editor
+    ├── export.py       # Writes notes to Markdown files
     ├── ui.py           # Manages terminal output rendering using Rich
     └── prompts.py      # Handles interactive user inputs using Questionary
 ```
@@ -52,7 +58,10 @@ git clone https://github.com/senku1505/pynotes.git
 cd pynotes
 
 # Install the package and its dependencies
-pip install -e .
+pip install -e ".[dev]"
+
+# Run the tests
+pytest
 ```
 
 ### 2. Usage
@@ -71,6 +80,8 @@ pynotes new
 ```
 Follow the interactive prompts to add your title, tags, and Markdown content. Press `Alt+Enter` (or `Esc` then `Enter` on Mac) to save the content.
 
+If `$VISUAL` or `$EDITOR` is set, the content opens in that editor instead; save and close it to save the note. Graphical editors need a flag that makes them wait, such as `EDITOR="code --wait"`. Pass `--no-editor` to write in the terminal.
+
 **List All Notes:**
 ```bash
 pynotes list
@@ -79,6 +90,13 @@ pynotes list
 **Filter Notes by Tag:**
 ```bash
 pynotes list --tag <your-tag>
+```
+This matches whole tags, ignoring case: `work` does not match `homework`.
+
+**Search Notes:**
+Find notes containing every term in their title, tags, or content. Quote a phrase to match it exactly.
+```bash
+pynotes search milk "shopping list"
 ```
 
 **View a Specific Note:**
@@ -92,3 +110,17 @@ Edit the title, tags, or content of an existing note.
 ```bash
 pynotes edit <note_id>
 ```
+
+**Delete a Note:**
+Permanently delete a note. Add `--yes` to skip the confirmation.
+```bash
+pynotes delete <note_id>
+```
+
+**Export Notes:**
+Write each note to its own Markdown file, with its title, tags, and dates at the top. The folder defaults to `pynotes-export`.
+```bash
+pynotes export <folder>
+pynotes export <folder> --tag <your-tag>
+```
+If the folder already has files in it, add `--force` to overwrite them. Files left over from deleted or renamed notes are not removed.
