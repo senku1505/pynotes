@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Try pynotes in your browser</title>
+  <meta name="description" content="A terminal notebook for Markdown notes. Try the real command line app here, no install needed.">
+  <meta name="theme-color" content="#1c2b52">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='2' fill='%231c2b52'/><path d='M5 0v16' stroke='%23e8788a'/><path d='M7.500 5h6M7.500 8h6M7.500 11h4' stroke='%23e6ebf7'/></svg>">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>pynotes</h1>
+    <p>Markdown notes in your terminal</p>
+    <div class="install">
+      <code>pip install pynotes-cli</code>
+      <button type="button" id="copy" aria-live="polite">Copy</button>
+    </div>
+    <a href="https://github.com/senku1505/pynotes">GitHub</a>
+  </header>
+  <main id="screen">
+    <div id="log" role="log" aria-label="Terminal output"></div>
+    <p id="status" role="status">Starting Python. The first visit takes a few seconds…</p>
+    <noscript><p>This demo needs JavaScript. You can still install pynotes with the command above.</p></noscript>
+    <form id="entry" autocomplete="off" hidden>
+      <label id="entry-label" for="line">Command</label>
+      <input id="line" aria-labelledby="entry-label" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <textarea id="area" aria-labelledby="entry-label" rows="3" hidden></textarea>
+      <div id="actions" hidden>
+        <button id="save">Next</button>
+        <button type="button" id="cancel">Cancel</button>
+      </div>
+    </form>
+    <div id="suggestions" role="group" aria-label="Commands to try" hidden>
+      <button type="button">pynotes view 2</button>
+      <button type="button">pynotes new</button>
+      <button type="button">pynotes search tomatoes</button>
+      <button type="button">help</button>
+    </div>
+  </main>
+</body>
+</html>

@@ -22,6 +22,8 @@ pynotes/
 ├── pyproject.toml      # Project metadata and dependencies configuration
 ├── README.md           # Project documentation and instructions
 ├── tests/              # Test suite
+├── web/                # Browser demo, which runs the published package with Pyodide
+├── vercel.json         # Hosts web/ as a static site
 └── pynotes/            # Main application package
     ├── __init__.py     # Marks the directory as a Python package
     ├── main.py         # Entry point defining the CLI commands using Typer
@@ -124,6 +126,14 @@ pynotes export <folder>
 pynotes export <folder> --tag <your-tag>
 ```
 If the folder already has files in it, add `--force` to overwrite them. Files left over from deleted or renamed notes are not removed.
+
+## Browser Demo
+
+`web/` is a static page that runs pynotes in the browser. Notes stay in the tab and disappear on reload. To try it locally:
+```bash
+python -m http.server --directory web
+```
+Then open http://localhost:8000. To host it, import the repository in Vercel; `vercel.json` has the settings. The demo uses the version of pynotes pinned in `web/app.js`, so update that after a release.
 
 ## License
 
